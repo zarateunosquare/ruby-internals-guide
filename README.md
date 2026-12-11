@@ -29,6 +29,16 @@ Work through modules in order. Each builds on the last.
 
 **Total: ~18–21 hours** — comfortable at 2–3 sessions/week over 3 weeks.
 
+### Capstone (optional, after 01–07)
+
+| # | File | Topic | Time |
+|---|------|-------|------|
+| 08 | [08-capstone-project/](08-capstone-project/README.md) | Build an ORM from scratch: `MicroRecord` | 40–60 hrs |
+
+Modules 01–07 teach the mechanics. Module 08 is a six-phase project, run with a mentor
+checkpoint per phase, for engineers who want to turn that knowledge into evidence of
+senior-level design judgement. It assumes 01–07 are complete.
+
 ---
 
 ## How to Run Exercises
@@ -66,6 +76,7 @@ After each module, you should be able to answer these without looking:
 | 05 | Build a `Config` DSL using `method_missing` from memory |
 | 06 | Ship a working gem with a `validates` DSL, pass all specs |
 | 07 | Predict which method runs with `prepend`; use `send`, `public_send`, and `method()` confidently |
+| 08 | Design and ship an ORM with no ActiveRecord or ActiveSupport — and defend every design choice in writing |
 
 ---
 
