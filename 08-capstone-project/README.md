@@ -359,9 +359,11 @@ For a clear high-Senior case, pick two:
 1. **Migrations DSL** — `create_table :users do |t| t.string :email end`, versioned, with `rails db:migrate` wired up.
 2. **Transactions** — `User.transaction { ... }` with nesting via savepoints, and rollback on `throw :abort`.
 3. **Connection pool** — thread-safe checkout/checkin, configurable size, with a spec that actually races threads.
-4. **Instrumentation** — `MicroRecord.logger` via a `prepend`ed module on `Connection`, emitting timing per query, plus a `MicroRecord::QueryCounter` test helper.
-5. **Publish to RubyGems** — real versioning, a CHANGELOG, and a deprecation cycle for one API you got wrong in phase 3.
-6. **Serialization** — `serialize :preferences, JSON`, implemented as a coder object registered per attribute.
+4. **Instrumentation** — `MicroRecord.logger` via a `prepend`ed module on `Connection`, emitting timing per query, plus a `MicroRecord::QueryCounter` test helpe
+5. **Serialization** — `serialize :preferences, JSON`, implemented as a coder object registered per attribute.
+
+Must do: 
+1. **Publish to RubyGems** — real versioning, a CHANGELOG, and a deprecation cycle for one API you got wrong in phase 3.
 
 ---
 
