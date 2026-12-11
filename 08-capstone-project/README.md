@@ -363,7 +363,7 @@ For a clear high-Senior case, pick two:
 5. **Serialization** — `serialize :preferences, JSON`, implemented as a coder object registered per attribute.
 
 Must do: 
-1. **Publish to RubyGems** — real versioning, a CHANGELOG, and a deprecation cycle for one API you got wrong in phase 3.
+1. **Publish to RubyGems** — real versioning, a CHANGELOG, and a deprecation cycle.
 
 ---
 
