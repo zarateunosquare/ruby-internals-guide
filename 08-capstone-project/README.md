@@ -179,13 +179,6 @@ u.changed?                                    # => false    (new record, nothing
 u.email = "c@d.com"
 u.changes                                     # => {"email" => ["a@b.com", "c@d.com"]}
 ```
-
-**Checkpoint questions**
-
-1. Why a generated module rather than `define_method` on the class itself? What exactly does that buy the user of your library?
-2. Where is the column list stored, and what happens to it when `User` is subclassed?
-3. Your attribute methods are generated at class-definition time. What are the costs of that choice versus generating them lazily in `method_missing`? Which does real ActiveRecord do, and why?
-
 ---
 
 ### Phase 3 — Query layer (10–12 hrs) · *Modules 05, 07*
