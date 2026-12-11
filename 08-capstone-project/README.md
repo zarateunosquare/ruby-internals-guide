@@ -146,12 +146,6 @@ User.table_name                     # => "users"   ← Post did NOT clobber it
 
 That last assertion is the whole point of the phase. If `Post`'s `table` call changes `User.table_name`, you have put the state in the wrong place — reread module 03.
 
-**Checkpoint questions**
-
-1. Trace what happens between `require "micro_record"` and the constant `MicroRecord::Base` existing. Name every mechanism involved.
-2. Where does `table_name` physically live? Draw it.
-3. Why does `Admin` see `"users"` but `Post` see `"posts"`? What would break if you'd used a module-level hash keyed by class name?
-
 ---
 
 ### Phase 2 — Attribute layer (8–10 hrs) · *Modules 03, 05*
@@ -225,14 +219,6 @@ User.respond_to?(:find_by_nonsense)      # => false
 User.find_by_nonsense("x")               # => NoMethodError
 User.method(:find_by_email).arity        # => works, because respond_to_missing? is right
 ```
-
-**Checkpoint questions**
-
-1. Your `Relation` is lazy. List every method that forces it. How would a user accidentally force it twice in a loop?
-2. You got ~50 methods from one `def each`. Explain the mechanism. Which `Enumerable` methods are now quietly inefficient for a database-backed collection, and what would you do about it?
-3. Why does `User.method(:find_by_email)` work at all, given no such method is defined?
-4. Make the case *against* `method_missing` here. If you were starting over, would you generate real finder methods instead? What changes?
-
 ---
 
 ### Phase 4 — Validations & callbacks (8–10 hrs) · *Modules 02, 04, 06, 07*
@@ -273,13 +259,6 @@ end
 Draft.new.save                          # => false, nothing written
 ```
 
-**Checkpoint questions**
-
-1. Draw `User.ancestors` for the class above and explain the order. Which module's `save` runs first, and which one actually hits the database?
-2. Why `prepend` over `alias_method` chaining? Name three concrete things that break with the alias approach.
-3. Your `Concern` supports `included do`. What is `self` inside that block, and *when* does the block run?
-4. `around_save` has to run code before and after, with a `yield` in the middle. Show how `super` gives you that for free.
-
 ---
 
 ### Phase 5 — Associations (8–10 hrs) · *Modules 03, 05, 07*
@@ -312,12 +291,6 @@ expect { User.all.each { |u| u.posts.to_a } }
 
 Write the `perform_queries` matcher yourself — instrument `Connection#execute` with `prepend`. That is module 07 doing real work.
 
-**Checkpoint questions**
-
-1. `user.posts` is not an Array but `user.posts.map` works. Walk through the call, naming each object involved.
-2. Where does the association definition live — and what happens when `Admin < User` declares `has_many :audits`?
-3. `has_many :through` could be two queries or one JOIN. Which did you choose and what does the other cost?
-4. How does your `includes` avoid N+1? What does it do that `preload` in Rails does differently from `eager_load`?
 
 ---
 
@@ -343,12 +316,6 @@ Now — and only now — Rails is allowed, in a separate, optional-to-load file.
 - CI is green on all three Ruby versions.
 - The gem's `lib/micro_record.rb` and everything it requires still load with Rails absent — `ruby -e 'require "micro_record"'` must not raise.
 
-**Checkpoint questions**
-
-1. How does your gem stay usable *without* Rails while still integrating *with* it? Where exactly is the seam?
-2. Why `to_prepare` rather than an `initializer` for schema reloading? What breaks in `dev` without it?
-3. Your benchmark shows overhead versus raw SQL. Where does it go, and what would you optimise first?
-
 ---
 
 ## 4. Deliverables Checklist
@@ -361,30 +328,6 @@ Now — and only now — Rails is allowed, in a separate, optional-to-load file.
 - [ ] README with usage, limitations and benchmark numbers
 - [ ] CI green on Ruby 3.1 / 3.2 / 3.3
 - [ ] Built `.gem`, installable locally
-
----
-
-## 5. Decision Notes
-
-One per phase, 300–600 words, in `docs/decisions/NN-title.md`. Structure:
-
-```markdown
-# Phase 3 — Why Relation is immutable
-
-## Context
-What problem this phase posed.
-
-## Options considered
-At least two, described fairly. The one you rejected gets a real paragraph, not a strawman.
-
-## Decision
-What you did.
-
-## Consequences
-What this makes easy. What it makes hard. What you'd revisit.
-```
-
-These are assessed as heavily as the code. A note that describes *what you built* scores nothing — the whole value is in *why*, and in the option you didn't take.
 
 ---
 
@@ -416,7 +359,7 @@ Any of these outweighs a lot of working code:
 
 ---
 
-## 7. Extension Challenges
+## 7. The Extension Challenges
 
 For a clear high-Senior case, pick two:
 
